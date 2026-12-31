@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import {
   PDKT_PHOTOS,
   FIRST_DATE_PHOTOS,
@@ -10,6 +10,7 @@ import {
 } from "@/data/memories";
 import FadeUp from "@/components/FadeUp";
 import NewYearCountdown from "@/components/NewYearCountdown";
+import DaysTogether from "@/components/DaysTogether";
 import DeaMarquee from "@/components/DeaMarquee";
 import PhotoGallery from "@/components/PhotoGallery";
 import LoveLetterEnvelope from "@/components/LoveLetterEnvelope";
@@ -21,26 +22,25 @@ export default function HomePage() {
         {/* Hero */}
         <section className="hero-card">
         <FadeUp>
-          <span className="pastel-badge">
-            <Sparkles size={15} />
-            <span>Dea Kristin Ginting · My Princess Dea</span>
-          </span>
-
           <h1 className="hero-title">
             Selamat Tahun Baru 2027,{" "}
             <span className="gradient-text">Sayangku Dea</span> ❤️
           </h1>
 
           <p className="hero-handwriting">
-            “buat kam, yang selalu aku pilih dan selalu bikin aku ngerasa berharga”
+            buat orang yang aku sayang selalu, Dea Kristin Ginting
           </p>
 
           <p className="hero-desc">
-            Aku bikinin ini buat nyimpen foto-foto seru kita selama setaun ini. Scroll
-            pelan-pelan ke bawah yaa sayangku hehe.
+            A little something i made for you. Scroll down slowly ya my love.
           </p>
 
           <NewYearCountdown />
+          <DaysTogether />
+
+          <a href="#pdkt" className="scroll-cue" aria-label="Scroll ke bawah">
+            <ChevronDown size={20} />
+          </a>
         </FadeUp>
       </section>
 
@@ -53,7 +53,7 @@ export default function HomePage() {
         <div className="section-head">
           <FadeUp>
             <h2 className="section-title">
-              Dari Malu-Malu Jadi <span className="gradient-text">Sayang Banget</span>
+              From Shy to <span className="gradient-text">Falling Hard</span>
             </h2>
           </FadeUp>
         </div>
@@ -112,12 +112,12 @@ export default function HomePage() {
                     alt={person.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"
-                    style={{ objectFit: "cover" }}
+                    style={{ objectFit: "cover", objectPosition: "center 20%" }}
                   />
                 </div>
-                <span className={`pastel-badge${person.tone === "blue" ? " blue" : ""}`}>
+                <p className={`spotlight-label${person.tone === "blue" ? " blue" : ""}`}>
                   {person.badge}
-                </span>
+                </p>
                 <p className="spotlight-date font-handwriting">{person.date}</p>
               </article>
             </FadeUp>
@@ -150,7 +150,7 @@ export default function HomePage() {
           <div className="note-card">
             <p>
               Bisa ngerayain Paskah bareng kam tuh bikin aku makin bersyukur. Doaku
-              sederhana aja yaa sayangku: semoga iman kita sama-sama makin kuat, makin
+              sederhana aja yaa sayangku, semoga iman kita sama-sama makin kuat, makin
               rajin berdoa, dan biarkan Tuhan yang selalu memimpin hubungan kita.
             </p>
           </div>
@@ -172,8 +172,8 @@ export default function HomePage() {
         <FadeUp>
           <div className="note-card">
             <p>
-              Dari semua kado Natal di dunia, kado paling manis buat aku ya kam sendiri
-              hehe. Makasih yaa udah jadi rumah yang nyaman dan bikin adem tiap hari buat
+              Dari semua kado Natal di dunia, kado paling manis buat aku ya sudah jelas kam.
+              Makasih yaa udah jadi rumah yang nyaman dan bikin adem tiap hari buat
               aku cantikku.
             </p>
           </div>

@@ -13,7 +13,7 @@ export default function DeaMarquee() {
 
   return (
     <section className="marquee-section" aria-label="Galeri foto cantik Dea">
-      <p className="marquee-title font-handwriting">cantikku yang paling lucu 💗</p>
+      <p className="marquee-title font-handwriting">my prettiest girl 💗</p>
       <div className="marquee-window">
         <div className="marquee-track">
           {track.map((photo, idx) => (

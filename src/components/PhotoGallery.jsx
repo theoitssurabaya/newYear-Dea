@@ -57,6 +57,7 @@ export default function PhotoGallery({ photos, columns = "auto" }) {
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="polaroid-img"
+                    style={photo.position ? { objectPosition: photo.position } : undefined}
                   />
                 </div>
                 {photo.label && (
@@ -127,14 +128,11 @@ export default function PhotoGallery({ photos, columns = "auto" }) {
                 )}
               </div>
 
-              <div className="lightbox-meta">
-                {activePhoto.label && (
+              {activePhoto.label && (
+                <div className="lightbox-meta">
                   <p className="lightbox-caption">{activePhoto.label}</p>
-                )}
-                <span className="lightbox-count">
-                  Foto {selectedIdx + 1} dari {photos.length}
-                </span>
-              </div>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}

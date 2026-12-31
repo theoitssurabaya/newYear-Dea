@@ -5,6 +5,7 @@ import LenisProvider from "@/components/LenisProvider";
 import FloatingDecor from "@/components/FloatingDecor";
 import ClickHearts from "@/components/ClickHearts";
 import PinGate from "@/components/PinGate";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -29,10 +30,37 @@ export const viewport = {
   initialScale: 1,
 };
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://newyear-dea.vercel.app");
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: "For Dea 💗 · 2027",
   description:
     "Website kecil penuh kenangan dan doa terbaik untuk Dea Kristin Ginting (my princess Dea).",
+  openGraph: {
+    title: "For Dea 💗 · 2027",
+    description: "Buat Dea Kristin Ginting, cuma buat Dea ku yang cantik.",
+    images: [
+      {
+        url: "/images/firstdate/1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "For Dea 2027",
+      },
+    ],
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "For Dea 💗 · 2027",
+    description: "Buat Dea Kristin Ginting, cuma buat Dea ku yang cantik.",
+    images: ["/images/firstdate/1.jpg"],
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -85,6 +113,7 @@ export default function RootLayout({ children }) {
           <FloatingDecor />
           <PinGate>
             <main className="page-shell">{children}</main>
+            <ScrollToTop />
           </PinGate>
         </LenisProvider>
       </body>

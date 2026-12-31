@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
+import ConfettiRain from "@/components/ConfettiRain";
 
 const TARGET_MS = new Date("2027-01-01T00:00:00+08:00").getTime();
 
@@ -18,9 +19,19 @@ function computeLeft() {
 
 export default function NewYearCountdown() {
   const [left, setLeft] = useState(null);
+  const [celebrate, setCelebrate] = useState(false);
+  const firedRef = useRef(false);
 
   useEffect(() => {
-    const update = () => setLeft(computeLeft());
+    const update = () => {
+      const next = computeLeft();
+      setLeft(next);
+      if (next.done && !firedRef.current) {
+        firedRef.current = true;
+        setCelebrate(true);
+        setTimeout(() => setCelebrate(false), 4500);
+      }
+    };
     update();
     const id = setInterval(update, 1000);
     return () => clearInterval(id);
@@ -43,16 +54,22 @@ export default function NewYearCountdown() {
 
   if (left.done) {
     return (
-      <div className="countdown-wrap">
-        <p className="countdown-label" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-          <Sparkles size={16} />
-          <span>Happy New Year 2027, Sayangku Dea! 🎆❤️</span>
-          <Sparkles size={16} />
-        </p>
-        <p style={{ fontSize: "0.94rem", color: "var(--text-muted)" }}>
-          Semoga taun baru ini penuh berkah, senyum, dan kita makin deket sama Tuhan bareng-bareng yaa.
-        </p>
-      </div>
+      <>
+        <ConfettiRain active={celebrate} />
+        <div className="countdown-wrap">
+          <span className="pastel-badge" style={{ marginBottom: 10 }}>
+            🎉 Selamat Tahun Baru 2027!
+          </span>
+          <p className="countdown-label" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 6, marginBottom: 4 }}>
+            <Sparkles size={16} />
+            <span>Happy New Year 2027, Sayangku Dea! 🎆❤️</span>
+            <Sparkles size={16} />
+          </p>
+          <p style={{ fontSize: "0.94rem", color: "var(--text-muted)" }}>
+            Semoga taun baru ini penuh berkah, senyum, dan kita makin deket sama Tuhan bareng-bareng yaa.
+          </p>
+        </div>
+      </>
     );
   }
 
