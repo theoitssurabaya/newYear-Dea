@@ -465,6 +465,8 @@ export default function PinGate({ children }) {
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              <p className="pin-volume-note">🔊 nyalain volume dulu yaa</p>
             </motion.div>
           </motion.div>
         )}
