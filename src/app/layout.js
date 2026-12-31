@@ -3,7 +3,8 @@ import { Quicksand, Nunito, Caveat } from "next/font/google";
 import { Toaster } from "sonner";
 import LenisProvider from "@/components/LenisProvider";
 import FloatingDecor from "@/components/FloatingDecor";
-import Footer from "@/components/Footer";
+import ClickHearts from "@/components/ClickHearts";
+import PinGate from "@/components/PinGate";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -29,7 +30,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Selamat Tahun Baru 2027, Dea ❤️",
+  title: "For Dea 💗 · 2027",
   description:
     "Website kecil penuh kenangan dan doa terbaik untuk Dea Kristin Ginting (my princess Dea).",
 };
@@ -41,6 +42,33 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${quicksand.variable} ${nunito.variable} ${caveat.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  document.querySelectorAll('[bis_skin_checked]').forEach(function(el) {
+                    el.removeAttribute('bis_skin_checked');
+                  });
+                  new MutationObserver(function(mutations) {
+                    for (var i = 0; i < mutations.length; i++) {
+                      var m = mutations[i];
+                      if (m.type === 'attributes' && m.attributeName === 'bis_skin_checked') {
+                        m.target.removeAttribute('bis_skin_checked');
+                      }
+                    }
+                  }).observe(document.documentElement, {
+                    attributes: true,
+                    subtree: true,
+                    attributeFilter: ['bis_skin_checked']
+                  });
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <Toaster
           position="bottom-center"
@@ -53,9 +81,11 @@ export default function RootLayout({ children }) {
           }}
         />
         <LenisProvider>
+          <ClickHearts />
           <FloatingDecor />
-          <main className="page-shell">{children}</main>
-          <Footer />
+          <PinGate>
+            <main className="page-shell">{children}</main>
+          </PinGate>
         </LenisProvider>
       </body>
     </html>

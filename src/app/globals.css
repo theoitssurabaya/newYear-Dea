@@ -309,20 +309,50 @@ button {
   background-color: var(--pink-100);
   border: 2px solid var(--pink-300);
   box-shadow: 0 5px 0 var(--pink-200);
+  animation: cuteBob 3.4s ease-in-out infinite;
+}
+
+.countdown-box:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.countdown-box:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.countdown-box:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+@keyframes cuteBob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
 }
 
 .countdown-box:nth-child(even) {
   background-color: var(--blue-100);
   border-color: var(--blue-300);
   box-shadow: 0 5px 0 var(--blue-200);
+  animation-name: cuteBobEven;
 }
 
-.countdown-box:nth-child(odd) {
-  transform: rotate(-1.5deg);
-}
+@keyframes cuteBobEven {
 
-.countdown-box:nth-child(even) {
-  transform: rotate(1.5deg);
+  0%,
+  100% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
 }
 
 .countdown-num {
@@ -899,12 +929,14 @@ button {
   text-align: center;
 }
 
-.letter-closing {
+.letter-paper .letter-closing {
   font-family: var(--font-handwriting), cursive;
-  font-size: 1.78rem;
-  color: var(--blue-500);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
   text-align: right;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 /* Lightbox Modal */
@@ -1053,6 +1085,285 @@ button {
 
 .site-footer strong {
   color: var(--pink-500);
+}
+
+/* Click heart bursts */
+.click-hearts-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+
+.click-heart {
+  position: fixed;
+  font-size: 1.35rem;
+  user-select: none;
+}
+
+/* Subtle playful sticker hovers */
+.gradient-text {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gradient-text:hover {
+  transform: rotate(1.8deg) scale(1.04);
+}
+
+.note-card {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-4px) rotate(0.5deg);
+  box-shadow: 0 12px 0 var(--pink-200);
+}
+
+.pastel-badge {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pastel-badge:hover {
+  transform: rotate(2deg) scale(1.05);
+}
+
+/* Cute Solid Pastel PIN Gate */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--bg-base);
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='14' cy='14' r='3' fill='%23ffc0db' fill-opacity='0.55'/%3E%3Ccircle cx='42' cy='42' r='3' fill='%23b5e4ff' fill-opacity='0.7'/%3E%3C/svg%3E");
+}
+
+.pin-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 36px 28px 28px;
+  text-align: center;
+  border-radius: 42px;
+  background-color: var(--white);
+  border: 3px solid var(--pink-300);
+  box-shadow: 0 12px 0 var(--pink-200);
+  transform: rotate(-1.2deg);
+}
+
+.pin-sticker {
+  position: absolute;
+  font-size: 1.7rem;
+  user-select: none;
+  pointer-events: none;
+  animation: floatDrift 4.5s ease-in-out infinite;
+}
+
+.pin-sticker.left {
+  left: -16px;
+  top: 76px;
+}
+
+.pin-sticker.right {
+  right: -14px;
+  bottom: 92px;
+  animation-delay: 1s;
+}
+
+.pin-card::before,
+.pin-card::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 66px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.pin-card::before {
+  left: 28px;
+  background-color: var(--blue-200);
+  border: 2px solid var(--blue-300);
+  transform: rotate(-8deg);
+}
+
+.pin-card::after {
+  right: 28px;
+  background-color: var(--pink-200);
+  border: 2px solid var(--pink-300);
+  transform: rotate(8deg);
+}
+
+.pin-lock-badge {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pink-100);
+  border: 2.5px solid var(--pink-300);
+  color: var(--pink-500);
+  box-shadow: 0 5px 0 var(--pink-200);
+}
+
+.pin-lock-badge.unlocked {
+  background-color: var(--blue-200);
+  border-color: var(--blue-400);
+  color: var(--blue-600);
+  box-shadow: 0 5px 0 var(--blue-300);
+}
+
+.pin-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.pin-subtitle {
+  font-family: var(--font-handwriting), cursive;
+  font-size: 1.45rem;
+  color: var(--blue-500);
+  margin-bottom: 18px;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.pin-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pink-50);
+  border: 2.5px dashed var(--pink-300);
+  color: var(--pink-300);
+}
+
+.pin-dot.filled {
+  background-color: var(--pink-400);
+  border: 2.5px solid var(--pink-600);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--pink-200);
+}
+
+.pin-dot.filled:nth-child(even) {
+  background-color: var(--blue-400);
+  border-color: var(--blue-600);
+  box-shadow: 0 4px 0 var(--blue-200);
+}
+
+.pin-dot.success {
+  background-color: var(--blue-400);
+  border: 2.5px solid var(--blue-600);
+  color: var(--white);
+}
+
+.pin-feedback {
+  min-height: 28px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-error {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--pink-600);
+}
+
+.pin-success {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--blue-600);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 20px;
+}
+
+.pin-key {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--blue-600);
+  background-color: var(--blue-100);
+  border: 2.5px solid var(--blue-300);
+  box-shadow: 0 5px 0 var(--blue-200);
+  transition: background-color 0.15s ease;
+}
+
+.pin-key:hover {
+  background-color: var(--blue-200);
+}
+
+.pin-key.pink {
+  color: var(--pink-600);
+  background-color: var(--pink-100);
+  border-color: var(--pink-300);
+  box-shadow: 0 5px 0 var(--pink-200);
+}
+
+.pin-key.pink:hover {
+  background-color: var(--pink-200);
+}
+
+.pin-key.action {
+  background-color: var(--pink-50);
+  border: 2.5px dashed var(--pink-300);
+  color: var(--pink-600);
+  box-shadow: 0 5px 0 var(--pink-200);
+  font-size: 1.05rem;
+}
+
+.pin-key.action:hover {
+  background-color: var(--pink-100);
+}
+
+.pin-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pink-50);
+  border: 2px dashed var(--pink-300);
+  color: var(--pink-600);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.pin-hint-text {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background-color: var(--blue-50);
+  border: 2px solid var(--blue-200);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--blue-600);
 }
 
 /* Responsive */
