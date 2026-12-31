@@ -66,7 +66,7 @@ export default function NewYearCountdown() {
             <Sparkles size={16} />
           </p>
           <p style={{ fontSize: "0.94rem", color: "var(--text-muted)" }}>
-            Semoga taun baru ini penuh berkah, senyum, dan kita makin deket sama Tuhan bareng-bareng yaa.
+            Semoga tahun baru ini penuh berkah, senyum, dan kita makin deket sama Tuhan bareng-bareng yaa.
           </p>
         </div>
       </>

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Delete, Heart, HelpCircle, Lock, Unlock, VolumeX } from "lucide-react";
+import { Delete, Heart, HelpCircle, Lock, VolumeX } from "lucide-react";
 import ConfettiRain from "@/components/ConfettiRain";
 
 const CORRECT_PIN = "1603";
@@ -354,26 +354,6 @@ export default function PinGate({ children }) {
                     }}
                   />
                 </motion.div>
-
-                <motion.span
-                  className={`pin-lock-mini${unlocking ? " unlocked" : isWrong ? " wrong" : ""}`}
-                  animate={
-                    unlocking
-                      ? { scale: [1, 1.3, 1], rotate: [0, -12, 12, 0] }
-                      : isWrong
-                        ? { scale: [1, 1.25, 1] }
-                        : { scale: 1 }
-                  }
-                  transition={{ duration: 0.35 }}
-                >
-                  {isWrong ? (
-                    <span aria-hidden="true" style={{ fontSize: "1rem", lineHeight: 1 }}>🥺</span>
-                  ) : unlocking ? (
-                    <Unlock size={15} />
-                  ) : (
-                    <Lock size={15} />
-                  )}
-                </motion.span>
               </div>
 
               <span className="pin-sticker left" aria-hidden="true">💗</span>

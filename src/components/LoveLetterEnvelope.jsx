@@ -103,19 +103,18 @@ export default function LoveLetterEnvelope() {
               <h3 className="letter-title">Untuk Dea, sayangku</h3>
 
               <p>
-                Hai sayangku, nggak kerasa banget ya kita udah nyampe di akhir taun 2026.
-                Kalau diinget-inget, sepanjang setaun ini banyak banget cerita kita yang
+                Haaaai saaaayaaaangkuuuu, nggak kerasa banget ya kita udah nyampe di akhir tahun 2026.
+                Kalau diinget-inget, sepanjang setahun ini banyak banget cerita kita yang
                 lucu, seru, sampai kadang ada yang bikin kita sedih juga. Tapi aku berterima kasih
                 sama kam, karena di tengah semua itu kam tetep milih bertahan dan
                 tetep milih aku. Makasih udah sabar ngadepin aku, makasih udah mau dengerin
-                cerita-cerita nggak jelasku, dan makasih udah selalu ada buat aku waktu aku
-                lagi butuh ditemenin. Rasanya beda banget jalanin taun ini karena ada kam.
+                cerita-cerita nggak jelasku, dan makasih juga karena sudah menjadi bagian terbaik di tahun ini. 
+                Rasanya beda banget jalanin tahun ini karena ada kam.
               </p>
 
               <p>
-                Aku juga sering banget mikir, kok bisa ya aku dapet orang sebaik kam. Kam
-                tuh beneran hebat banget di mataku. Pinter iya, keren iya, kuat banget
-                kalau lagi ngadepin hal-hal yang bikin capek. Kadang aku liat kam
+                Kam tuh beneran hebat banget di mataku. Pinter iya, keren iya, kuat banget
+                kalau lagi ngadepin hal apapun. Kadang aku liat kam
                 ngelakuin banyak hal sekaligus tapi tetep bisa keliatan tenang dan nggak
                 gampang nyerah, dari situ aku selalu bangga banget sama ndu.
               </p>
@@ -136,16 +135,16 @@ export default function LoveLetterEnvelope() {
               </p>
 
               <p>
-                Buat taun 2027 nanti, doaku buat kam tuh banyak banget sayangku. Semoga kam
+                Buat tahun 2027 nanti, doaku buat kam tuh banyak banget sayangku. Semoga kam
                 selalu sehat dan jangan sering kecapekan. Aku percaya semua hal yang lagi kam
                 kejar dan perjuangin dengan pertolongan Tuhan pasti bisa tercapai satu per satu dengan lancar. Aku juga
-                berharap kita berdua bisa makin dewasa dan tetap bertumbuh bareng dalam Tuhan. Semoga taun depan
+                berharap kita berdua bisa makin dewasa dan tetap bertumbuh bareng dalam Tuhan. Semoga tahun depan
                 kita masih bisa jalan-jalan bareng lagi, makan enak bareng lagi, ketawa
                 bareng lagi, dan bikin makin banyak cerita baru bareng.
               </p>
 
               <p>
-                Apapun yang nanti kejadian di taun baru, aku pengen kam tau kalau aku
+                Apapun yang nanti kejadian di tahun baru, aku pengen kam tau kalau aku
                 selalu ada di sini buat kam. Aku nggak pernah ragu buat milih kam, dan aku
                 juga nggak pernah capek buat bilang kalau aku sayang banget sama kam.
               </p>

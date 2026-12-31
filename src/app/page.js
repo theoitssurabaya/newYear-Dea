@@ -127,7 +127,7 @@ export default function HomePage() {
           <div className="note-card">
             <p>
               Seneng banget bisa ikut ngerayain ultah kam, terus ultah aku juga rasanya
-              makin rame karena ada kam. Sehat-sehat terus yaa sayangku, semoga taun
+              makin rame karena ada kam. Sehat-sehat terus yaa sayangku, semoga tahun
               depan kita akan ngerayain ultah bareng lagi yaa.
             </p>
           </div>
